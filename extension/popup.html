@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smriti Memory</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html, body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc url('light-sidebar-bg.png') bottom center / cover no-repeat;
+      color: #0f172a;
+      padding: 14px;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Soft ambient background gradient mask */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.78) 0%, rgba(248, 250, 252, 0.5) 50%, rgba(248, 250, 252, 0.88) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Premium Frosted Glass Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 36px rgba(0, 0, 0, 0.09);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+    .logo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-text p {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .status-pill.connected {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #15803d;
+    }
+    .status-pill.disconnected {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #b91c1c;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-pill.connected .status-dot {
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.8);
+    }
+    .status-pill.disconnected .status-dot {
+      background: #ef4444;
+    }
+
+    .page-info-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 11px 13px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .page-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .page-url {
+      font-size: 11px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 18px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 12px;
+      background:
+        linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.88) 38%, rgba(255, 255, 255, 0.25) 100%),
+        url('light-button-bg.png') right center / cover no-repeat,
+        #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+      border-color: rgba(15, 23, 42, 0.24);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .quick-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .stat-badge {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .stat-badge strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .btn-ghost-dash {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost-dash:hover {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #94a3b8;
+    }
+
+    .result-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: none;
+      line-height: 1.45;
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .result-msg.success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+      display: block;
+    }
+    .result-msg.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(15, 23, 42, 0.25);
+      border-top-color: #0f172a;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      padding: 0 4px;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="glass-card">
+      <!-- Header Row -->
+      <div class="header-row">
+        <div class="brand-box">
+          <div class="logo-tile">
+            <img src="logo.png" alt="Smriti Logo" />
+          </div>
+          <div class="brand-text">
+            <h1>Smriti</h1>
+            <p>स्मृति · memory</p>
+          </div>
+        </div>
+        <div id="status" class="status-pill disconnected">
+          <span class="status-dot"></span>
+          <span id="statusText">Offline</span>
+        </div>
+      </div>
+
+      <!-- Active Webpage Info -->
+      <div class="page-info-box">
+        <div class="page-title" id="pageTitle">Detecting active page…</div>
+        <div class="page-url" id="urlDisplay">…</div>
+      </div>
+
+      <!-- Primary Action Button -->
+      <button class="btn-primary" id="saveBtn" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9.5" y1="10" x2="14.5" y2="10"/></svg>
+        <span id="saveBtnText">Save to Memory</span>
+      </button>
+
+      <!-- Quick Stats & Dashboard Action -->
+      <div class="quick-stats-row" id="quickRow" style="display:none;">
+        <div class="stat-badge">
+          Total memories: <strong id="memCount">—</strong>
+        </div>
+        <button class="btn-ghost-dash" id="dashBtn">
+          <span>Open App</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </button>
+      </div>
+
+      <div id="result" class="result-msg"></div>
+    </div>
+
+    <!-- Footer Row -->
+    <div class="footer">
+      <span>Private local context memory</span>
+      <span>स्मृति · memory</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

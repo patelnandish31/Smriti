@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1b4b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0b0d17;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background with rounded corners -->
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
+  <rect width="124" height="124" x="2" y="2" rx="26" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="2" />
+  
+  <!-- Squirrel Silhouette centered and scaled -->
+  <g transform="translate(10, -22) scale(0.15)">
+    <path 
+      d="M566.0,347.0 L530.0,331.0 L489.0,322.0 L457.0,322.0 L427.0,329.0 L401.0,342.0 L381.0,360.0 L366.0,384.0 L356.0,432.0 L364.0,481.0 L381.0,513.0 L442.0,594.0 L459.0,641.0 L461.0,685.0 L455.0,717.0 L445.0,739.0 L425.0,757.0 L442.0,711.0 L445.0,659.0 L433.0,613.0 L406.0,570.0 L358.0,530.0 L286.0,495.0 L232.0,439.0 L229.0,407.0 L219.0,385.0 L195.0,397.0 L184.0,410.0 L173.0,435.0 L132.0,464.0 L116.0,490.0 L109.0,512.0 L106.0,539.0 L111.0,559.0 L133.0,572.0 L186.0,569.0 L214.0,592.0 L182.0,625.0 L173.0,648.0 L175.0,666.0 L188.0,675.0 L203.0,673.0 L221.0,642.0 L236.0,630.0 L250.0,652.0 L248.0,662.0 L228.0,686.0 L222.0,704.0 L223.0,730.0 L240.0,791.0 L215.0,792.0 L206.0,798.0 L204.0,811.0 L211.0,821.0 L383.0,824.0 L443.0,817.0 L515.0,792.0 L543.0,774.0 L569.0,750.0 L588.0,724.0 L603.0,693.0 L617.0,623.0 L616.0,583.0 L610.0,551.0 L569.0,443.0 L573.0,406.0 L583.0,389.0 L600.0,373.0 Z" 
+      fill="url(#logoGrad)" 
+    />
+  </g>
+</svg>

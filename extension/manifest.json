@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Smriti - Memory",
+  "version": "0.2.0",
+  "description": "Your second brain. Auto-remembers X bookmarks & posts, one-tap email capture, and saves any page to your local memory graph.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:18473/*", "http://localhost:18473/*"],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*", "https://mail.google.com/*"],
+      "js": ["smriti_capture.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["logo.png", "light-sidebar-bg.png", "dark-sidebar-bg.png", "light-button-bg.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
